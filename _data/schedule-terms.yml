@@ -1,0 +1,12 @@
+# One entry for each schedule file in _data (schedule-<id>.csv).
+# Each term has its pages at /schedule/<id>/.
+- id: 25f
+  name: Fall 2025
+- id: 26w
+  name: Winter 2026
+- id: 26f
+  name: Fall 2026
+- id: 27w
+  name: Winter 2027
+- id: 27w-alt
+  name: Winter 2027 (Proposed)

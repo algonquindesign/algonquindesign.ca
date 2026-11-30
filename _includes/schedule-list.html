@@ -1,0 +1,73 @@
+{%- comment -%}
+  Sortable list of every course in the page's term.
+  The "Instructor 2" column shows only when the term's file has that column.
+{%- endcomment -%}
+{% assign data_key = 'schedule-' | append: page.term %}
+{% assign schedule_sorted = site.data[data_key] | sort: "level" %}
+{% assign second = site.data[data_key] | map: "instructor2" | compact %}
+
+<table class="schedule-table">
+  <thead>
+    <tr>
+      <th>Level</th>
+      <th>Code</th>
+      <th>Course</th>
+      <th>Section</th>
+      <th data-sort-method="dayname">Day</th>
+      <th>Time</th>
+      <th>Room</th>
+      <th>{% if second.size > 0 %}Instructor 1{% else %}Instructor{% endif %}</th>
+      {% if second.size > 0 %}<th>Instructor 2</th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in schedule_sorted %}
+    {% assign course = row.course | default: row.courses %}
+    {% assign name1 = row.instructor1 | default: row.instructor %}
+    {% assign mail1 = row.email1 | default: row.email %}
+    <tr>
+      <td>{{ row.level }}</td>
+      <td>{{ row.code }}</td>
+      <td>{{ course }}</td>
+      <td>{{ row.section }}</td>
+      <td>{{ row.day }}</td>
+      <td>{{ row.time }}</td>
+      <td>{{ row.room }}</td>
+      <td>{% if mail1 %}<a href="mailto:{{ mail1 | strip }}">{{ name1 }}</a>{% else %}{{ name1 }}{% endif %}</td>
+      {% if second.size > 0 %}
+      <td>
+        {%- if row.instructor2 and row.instructor2 != "" -%}
+        <a href="mailto:{{ row.email2 | strip }}">{{ row.instructor2 }}</a>
+        {%- endif -%}
+      </td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script src="https://unpkg.com/tablesort@5.7.0/dist/tablesort.min.js"></script>
+<script>
+  var dayOrder = {
+    'Monday': 1,
+    'Tuesday': 2,
+    'Wednesday': 3,
+    'Thursday': 4,
+    'Friday': 5,
+    'Saturday': 6,
+    'Sunday': 7,
+    'async': 8,
+    'ASYNC': 8,
+    'TBA': 9
+  };
+
+  Tablesort.extend('dayname', function (item) {
+    return dayOrder.hasOwnProperty(item.trim());
+  }, function (a, b) {
+    var av = dayOrder[a.trim()] || 0;
+    var bv = dayOrder[b.trim()] || 0;
+    return av - bv;
+  });
+
+  new Tablesort(document.querySelector('.schedule-table'));
+</script>

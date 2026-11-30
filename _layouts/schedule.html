@@ -1,10 +1,11 @@
 ---
 ---
+{%- assign term = site.data['schedule-terms'] | where: "id", page.term | first -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title> {% if page.title %}{{ page.title }} | {% endif %} {{ site.title }}</title>
+	<title>{% if page.title %}{{ page.title }} | {% endif %}{% if term %}{{ term.name }} | {% endif %}{{ site.title }}</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex, nofollow">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +14,7 @@
 </head>
 <body>
 <header>
-<h1>Fall 2026</h1>
+<h1>{{ term.name | default: "Fall 2026" }}</h1>
 	<h2>
 		{{ page.title }}
 	</h2>

@@ -1,4 +1,9 @@
-{% assign day_rows = site.data['schedule-26f'] | where: "day", include.day %}
+{%- comment -%}
+  Day grid for one term. The page sets "term" (e.g. 27w) in its front matter.
+  Accepts both column sets: course/instructor1/email1 and courses/instructor/email.
+{%- endcomment -%}
+{% assign data_key = 'schedule-' | append: page.term %}
+{% assign day_rows = site.data[data_key] | where: "day", include.day %}
 {% assign rooms = day_rows | map: "room" | uniq | sort %}
 {% assign times = day_rows | map: "time" | uniq | sort %}
 
@@ -19,14 +24,19 @@
           {% assign cell_classes = day_rows | where: "time", time | where: "room", room %}
           {% if cell_classes.size > 0 %}
             {% assign entry = cell_classes.first %}
-              <td class="l{{ entry.level | plus: 0 }}g{{ entry.section }}">
+            {% assign course = entry.course | default: entry.courses %}
+            {% assign name1 = entry.instructor1 | default: entry.instructor %}
+            {% assign mail1 = entry.email1 | default: entry.email %}
+            {% assign n = entry.section | plus: 0 %}
+            {% if n >= 100 %}{% assign group = 0 %}{% elsif n >= 10 %}{% assign group = n | divided_by: 10 %}{% else %}{% assign group = n %}{% endif %}
+            <td class="l{{ entry.level | plus: 0 }}g{{ group }}">
               <strong>{{ entry.time }}</strong><br>
               {{ entry.code }}<br>
-              <strong>{{ entry.course }}</strong><br>
+              <strong>{{ course }}</strong><br>
               Level {{ entry.level }}, Section {{ entry.section }}<br>
-              <a href="mailto:{{ entry.email1 }}">{{ entry.instructor1 }}</a><br>
-              {% if entry.instructor2 %}
-              <a href="mailto:{{ entry.email2 }}">{{ entry.instructor2 }}</a>
+              <a href="mailto:{{ mail1 | strip }}">{{ name1 }}</a><br>
+              {% if entry.instructor2 and entry.instructor2 != "" %}
+              <a href="mailto:{{ entry.email2 | strip }}">{{ entry.instructor2 }}</a>
               {% endif %}
             </td>
           {% else %}

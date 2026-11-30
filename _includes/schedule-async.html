@@ -1,0 +1,30 @@
+{%- comment -%} Asynchronous courses for the page's term. Matches "async" and "ASYNC". {%- endcomment -%}
+{% assign data_key = 'schedule-' | append: page.term %}
+{% assign async_lower = site.data[data_key] | where: "day", "async" %}
+{% assign async_upper = site.data[data_key] | where: "day", "ASYNC" %}
+{% assign async_courses = async_lower | concat: async_upper %}
+{% if async_courses.size > 0 %}
+<div class="async">
+  <ul>
+    {% for async in async_courses %}
+    {% assign course = async.course | default: async.courses %}
+    {% assign name1 = async.instructor1 | default: async.instructor %}
+    {% assign mail1 = async.email1 | default: async.email %}
+    <li><strong>Asynchronous:</strong> {{ async.code }} {{ course }}{% if async.level %}, Level: {{ async.level }}{% endif %}{% if async.section %}, Section: {{ async.section }}{% endif %}, {% if mail1 %}<a href="mailto:{{ mail1 | strip }}">{{ name1 }}</a>{% else %}{{ name1 }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% assign unscheduled = site.data[data_key] | where: "day", "TBA" %}
+{% if unscheduled.size > 0 %}
+<div class="async">
+  <ul>
+    {% for row in unscheduled %}
+    {% assign course = row.course | default: row.courses %}
+    {% assign name1 = row.instructor1 | default: row.instructor %}
+    {% assign mail1 = row.email1 | default: row.email %}
+    <li><strong>Not yet scheduled:</strong> {{ row.code }} {{ course }}{% if row.level %}, Level: {{ row.level }}{% endif %}{% if row.section %}, Section: {{ row.section }}{% endif %}, {% if mail1 %}<a href="mailto:{{ mail1 | strip }}">{{ name1 }}</a>{% else %}{{ name1 }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

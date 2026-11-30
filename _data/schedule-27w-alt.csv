@@ -1,0 +1,35 @@
+code,course,section,level,day,time,room,instructor1,email1,modality
+DSN1712,Web Design 1,1,2,Thursday,11:30-14:30,N214,Wendy Warren,warrenw@algonquincollege.com,inperson
+DSN1712,Web Design 1,2,2,Tuesday,09:00-12:00,N214,Wendy Warren,warrenw@algonquincollege.com,inperson
+DSN1567,Computer Graphics 2,1,2,Tuesday,09:00-12:00,N219,Travis Gobeil,gobeilt@algonquincollege.com,inperson
+DSN1567,Computer Graphics 2,2,2,Tuesday,13:00-16:00,N219,Travis Gobeil,gobeilt@algonquincollege.com,inperson
+ENL1950A,Communications for Graphic Design,310,2,Tuesday,13:30-15:30,WB319,Paul Byrne,byrnep@algonquincollege.com,hybrid
+ENL1950A,Communications for Graphic Design,320,2,Thursday,11:30-13:30,WB332,Paul Byrne,byrnep@algonquincollege.com,hybrid
+DSN1566,Typography 2,1,2,Wednesday,13:00-16:00,N216,Andrea Emery,emerya@algonquincollege.com,inperson
+DSN1566,Typography 2,2,2,Wednesday,09:00-12:00,N216,Andrea Emery,emerya@algonquincollege.com,inperson
+DSN1565,Graphic Design 2,1,2,Wednesday,09:00-12:00,N219,Tara Boland,bolandt@algonquincollege.com,inperson
+DSN1565,Graphic Design 2,2,2,Wednesday,13:00-16:00,N219,Tara Boland,bolandt@algonquincollege.com,inperson
+DSN1698,Concept Sketching 2,1+2,2,Thursday,08:30-10:30,N203,Andrea Emery,emerya@algonquincollege.com,inperson
+DSN1669,Motion Graphics 2,1,4,Thursday,17:00-20:00,N219,Bonnie O'Neill,oneilb2@algonquincollege.com,inperson
+DSN1669,Motion Graphics 2,2,4,Thursday,13:00-16:00,N219,Bonnie O'Neill,oneilb2@algonquincollege.com,inperson
+DSN1541,Computer Graphics 4,1,4,Monday,09:00-12:00,N219,Travis Gobeil,gobeilt@algonquincollege.com,inperson
+DSN1541,Computer Graphics 4,2,4,Monday,13:00-16:00,N219,Travis Gobeil,gobeilt@algonquincollege.com,inperson
+DSN1540,Typography 4,1,4,Thursday,13:00-16:00,N216,Andrea Emery,emerya@algonquincollege.com,inperson
+DSN1540,Typography 4,2,4,Thursday,09:00-12:00,N219,Jared Lebel,lebelj@algonquincollege.com,inperson
+DSN1714,Web Design 3,1,4,Monday,13:00-16:00,N214,Wendy Warren,warrenw@algonquincollege.com,inperson
+DSN1714,Web Design 3,2,4,Monday,09:00-12:00,N214,Wendy Warren,warrenw@algonquincollege.com,inperson
+DSN1539,Graphic Design 4,1,4,Wednesday,09:00-12:00,N214,Alain Paradis,paradia@algonquincollege.com,inperson
+DSN1539,Graphic Design 4,2,4,Tuesday,09:00-12:00,N216,Angela Fahlman,fahlmaa@algonquincollege.com,inperson
+DSN1727,UX/UI Design 2,1,4,Wednesday,13:00-16:00,N214,Angela Fahlman,fahlmaa@algonquincollege.com,inperson
+DSN1727,UX/UI Design 2,2,4,Tuesday,13:00-16:00,N216,Angela Fahlman,fahlmaa@algonquincollege.com,inperson
+DSN1689,Motion Graphics 4,1,6,Friday,09:00-12:00,N219,Brad Doyle,doyleb@algonquincollege.com,inperson
+DSN1689,Motion Graphics 4,2,6,Friday,13:00-16:00,N219,Brad Doyle,doyleb@algonquincollege.com,inperson
+DSN1684,Graphic Design 6,1,6,Monday,14:00-17:00,N216,Alain Paradis,paradia@algonquincollege.com,inperson
+DSN1684,Graphic Design 6,2,6,Tuesday,14:00-17:00,N214,Alain Paradis,paradia@algonquincollege.com,inperson
+DSN1685,Computer Graphics 6,1,6,Monday,18:00-21:00,N219,Anish Parmar,parmara@algonquincollege.com,inperson
+DSN1685,Computer Graphics 6,2,6,Tuesday,18:00-21:00,N219,Anish Parmar,parmara@algonquincollege.com,inperson
+DSN1690,Fieldwork and Professional Practice,1+2,6,Friday,17:00-19:00,N214,Alain Paradis,paradia@algonquincollege.com,inperson
+DSN1729,UX/UI Design 4,1,6,Friday,13:00-16:00,N214,Alyster Mahoney,mahonea@algonquincollege.com,inperson
+DSN1729,UX/UI Design 4,2,6,Friday,09:00-12:00,N214,Alyster Mahoney,mahonea@algonquincollege.com,inperson
+DSN1731,Innovative Strategies,1,6,async,async,async,Michael Ball,ballm@algonquincollege.com,async
+DSN1731,Innovative Strategies,2,6,async,async,async,Michael Ball,ballm@algonquincollege.com,async

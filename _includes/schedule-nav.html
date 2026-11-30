@@ -1,35 +1,25 @@
+{%- comment -%}
+  Legacy pages (/schedule/, /schedule/tuesday/, /schedule/list-26f/) keep their old links.
+  All other pages link inside their own term: /schedule/<term>/...
+{%- endcomment -%}
+{%- if page.legacy or page.term == nil -%}
+  {%- assign base = '/schedule/' -%}
+  {%- assign list_url = '/schedule/list-26f/' -%}
+{%- else -%}
+  {%- assign base = '/schedule/' | append: page.term | append: '/' -%}
+  {%- assign list_url = base | append: 'list/' -%}
+{%- endif -%}
+{%- assign days = 'Monday,Tuesday,Wednesday,Thursday,Friday' | split: ',' -%}
 <nav class="schedule-nav" aria-label="Schedule navigation">
   <ul>
-    <li>
-      <a
-        href="{{ '/schedule/' | relative_url }}"
-        class="{% if page.day == 'Monday' %}is-current-day{% endif %}"
-      >Monday</a>
-    </li>
-    <li>
-      <a
-        href="{{ '/schedule/tuesday/' | relative_url }}"
-        class="{% if page.day == 'Tuesday' %}is-current-day{% endif %}"
-      >Tuesday</a>
-    </li>
-    <li>
-      <a
-        href="{{ '/schedule/wednesday/' | relative_url }}"
-        class="{% if page.day == 'Wednesday' %}is-current-day{% endif %}"
-      >Wednesday</a>
-    </li>
-    <li>
-      <a
-        href="{{ '/schedule/thursday/' | relative_url }}"
-        class="{% if page.day == 'Thursday' %}is-current-day{% endif %}"
-      >Thursday</a>
-    </li>
-    <li>
-      <a
-        href="{{ '/schedule/friday/' | relative_url }}"
-        class="{% if page.day == 'Friday' %}is-current-day{% endif %}"
-      >Friday</a>
-    </li>
-    <li><a href="/schedule/list-26f/">List View</a></li>
+    {%- for d in days %}
+    {%- if d == 'Monday' -%}
+      {%- assign url = base -%}
+    {%- else -%}
+      {%- assign url = base | append: d | downcase | append: '/' -%}
+    {%- endif %}
+    <li><a href="{{ url | relative_url }}" class="{% if page.day == d %}is-current-day{% endif %}">{{ d }}</a></li>
+    {%- endfor %}
+    <li><a href="{{ list_url | relative_url }}" class="{% if page.list %}is-current-day{% endif %}">List View</a></li>
   </ul>
 </nav>
